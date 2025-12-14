@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAILSYNC - Nail Technician CMS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Archivo:wght@600;700;800&display=swap');
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        body {
+          font-family: 'DM Sans', -apple-system, sans-serif;
+          background: #f5f6fa;
+        }
+
+        .nailsync-app {
+          min-height: 100vh;
+          max-width: 428px;
+          margin: 0 auto;
+          position: relative;
+          overflow-x: hidden;
+        }
+
+        .screen {
+          min-height: 100vh;
+          padding-bottom: 80px;
+          background: #f5f6fa;
+        }
+
+        /* GRADIENT HEADER */
+        .gradient-header {
+          background: linear-gradient(165deg, #7c3aed 0%, #a855f7 40%, #c026d3 100%);
+          padding: 16px 20px 32px;
+          border-radius: 0 0 28px 28px;
+          box-shadow: 0 8px 24px rgba(124, 58, 237, 0.15);
+          position: relative;
+          overflow: hidden;
+        }
+
+        .gradient-header::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 50%);
+          pointer-events: none;
+        }
+
+        .header-content {
+          position: relative;
+          z-index: 1;
+        }
+
+        .header-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 24px;
+        }
+
+        .logo-section {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .app-logo {
+          font-size: 24px;
+          background: rgba(255,255,255,0.2);
+          width: 40px;
+          height: 40px;
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          backdrop-filter: blur(10px);
+        }
+
+        .app-name {
+          font-family: 'Archivo', sans-serif;
+          font-weight: 800;
+          font-size: 18px;
+          color: white;
+          letter-spacing: 0.5px;
+        }
+
+        .header-icons {
+          display: flex;
+          gap: 12px;
+        }
+
+        .icon-btn {
+          color: white;
+          cursor: pointer;
+          opacity: 0.9;
+          transition: opacity 0.2s;
+          background: none;
+          border: none;
+          font-size: 20px;
+        }
+
+        .icon-btn:hover {
+          opacity: 1;
+        }
+
+        .header-title h1 {
+          font-family: 'Archivo', sans-serif;
+          font-size: 28px;
+          font-weight: 700;
+          color: white;
+          margin-bottom: 6px;
+          line-height: 1.2;
+        }
+
+        .subtitle {
+          color: rgba(255,255,255,0.85);
+          font-size: 14px;
+          font-weight: 500;
+        }
+
+        /* CONTENT AREA */
+        .content {
+          padding: 20px;
+          position: relative;
+        }
+
+        /* SHIFT BADGE */
+        .shift-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: white;
+          padding: 10px 16px;
+          border-radius: 20px;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+          margin-bottom: 20px;
+          font-size: 14px;
+          font-weight: 600;
+          color: #1e293b;
+        }
+
+        .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #10b981;
+          animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.5; }
+        }
+
+        /* STATS GRID */
+        .stats-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+          margin-bottom: 20px;
+        }
+
+        .stat-card {
+          background: white;
+          padding: 16px;
+          border-radius: 16px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+          display: flex;
+          align-items: center;
+          gap: 14px;
+        }
+
+        .stat-icon {
+          width: 48px;
+          height: 48px;
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 24px;
+        }
+
+        .stat-icon.clients { background: #ede9fe; }
+        .stat-icon.time { background: #dbeafe; }
+        .stat-icon.earnings { background: #d1fae5; }
+        .stat-icon.capacity { background: #fce7f3; }
+
+        .stat-info {
+          flex: 1;
+        }
+
+        .stat-value {
+          font-family: 'Archivo', sans-serif;
+          font-size: 24px;
+          font-weight: 700;
+          color: #0f172a;
+          line-height: 1;
+          margin-bottom: 4px;
+        }
+
+        .stat-label {
+          font-size: 12px;
+          color: #64748b;
+          font-weight: 500;
+        }
+
+        /* CARD */
+        .card {
+          background: white;
+          border-radius: 18px;
+          padding: 20px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+          margin-bottom: 16px;
+        }
+
+        .card h3 {
+          font-family: 'Archivo', sans-serif;
+          font-size: 16px;
+          font-weight: 700;
+          color: #0f172a;
+          margin-bottom: 16px;
+        }
+
+        .card-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 16px;
+        }
+
+        .card-header h3 {
+          margin-bottom: 0;
+        }
+
+        /* ACTIVITY LIST */
+        .activity-list {
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+
+        .activity-item {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .activity-avatar {
+          width: 44px;
+          height: 44px;
+          border-radius: 12px;
+          background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          font-weight: 700;
+          font-size: 14px;
+          flex-shrink: 0;
+        }
+
+        .activity-details {
+          flex: 1;
+        }
+
+        .activity-name {
+          font-size: 14px;
+          font-weight: 600;
+          color: #0f172a;
+          margin-bottom: 2px;
+        }
+
+        .activity-meta {
+          font-size: 12px;
+          color: #64748b;
+        }
+
+        .activity-amount {
+          font-family: 'Archivo', sans-serif;
+          font-size: 16px;
+          font-weight: 700;
+          color: #0f172a;
+        }
+
+        /* CAPACITY RING */
+        .capacity-ring {
+          width: 140px;
+          height: 140px;
+          margin: 24px auto;
+          position: relative;
+        }
+
+        .progress-ring {
+          width: 100%;
+          height: 100%;
+          transform: rotate(-90deg);
+        }
+
+        .progress-bg {
+          fill: none;
+          stroke: #f1f5f9;
+          stroke-width: 10;
+        }
+
+        .progress-bar {
+          fill: none;
+          stroke: url(#gradient);
+          stroke-width: 10;
+          stroke-linecap: round;
+          stroke-dasharray: 314;
+          stroke-dashoffset: 94;
+          transition: stroke-dashoffset 0.5s;
+        }
+
+        .capacity-text {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          text-align: center;
+        }
+
+        .capacity-value {
+          font-family: 'Archivo', sans-serif;
+          font-size: 32px;
+          font-weight: 800;
+          color: #7c3aed;
+          line-height: 1;
+        }
+
+        .capacity-label {
+          font-size: 13px;
+          color: #64748b;
+          font-weight: 600;
+          margin-top: 4px;
+        }
+
+        .capacity-note {
+          text-align: center;
+          font-size: 13px;
+          color: #64748b;
+          margin-top: 8px;
+        }
+
+        /* QUEUE */
+        .queue-counter {
+          background: white;
+          padding: 16px;
+          border-radius: 16px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+          margin-bottom: 20px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .counter-badge {
+          width: 48px;
+          height: 48px;
+          border-radius: 12px;
+          background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-family: 'Archivo', sans-serif;
+          font-size: 24px;
+          font-weight: 800;
+        }
+
+        .counter-text {
+          font-size: 15px;
+          font-weight: 600;
+          color: #0f172a;
+        }
+
+        /* CLIENT LIST */
+        .client-list {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .client-card {
+          background: white;
+          padding: 16px;
+          border-radius: 16px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+          display: flex;
+          align-items: center;
+          gap: 14px;
+        }
+
+        .client-avatar {
+          width: 52px;
+          height: 52px;
+          border-radius: 14px;
+          background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 700;
+          font-size: 16px;
+          flex-shrink: 0;
+        }
+
+        .client-info {
+          flex: 1;
+        }
+
+        .client-name {
+          font-size: 15px;
+          font-weight: 700;
+          color: #0f172a;
+          margin-bottom: 6px;
+        }
+
+        .client-meta {
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          font-size: 12px;
+        }
+
+        .waiting-time {
+          color: #64748b;
+          font-weight: 500;
+        }
+
+        .appointment-type {
+          padding: 4px 10px;
+          border-radius: 6px;
+          font-weight: 600;
+          font-size: 11px;
+        }
+
+        .appointment-type.walkin {
+          background: #fef3c7;
+          color: #92400e;
+        }
+
+        .appointment-type.appointment {
+          background: #dbeafe;
+          color: #1e40af;
+        }
+
+        .call-btn, .request-btn {
+          padding: 10px 20px;
+          background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+          color: white;
+          border: none;
+          border-radius: 10px;
+          font-weight: 700;
+          font-size: 13px;
+          cursor: pointer;
+          box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+          transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .call-btn:hover, .request-btn:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+        }
+
+        /* INVENTORY */
+        .inventory-card {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          padding: 18px;
+        }
+
+        .inventory-info {
+          flex: 1;
+        }
+
+        .inventory-name {
+          font-size: 14px;
+          font-weight: 700;
+          color: #0f172a;
+          margin-bottom: 8px;
+        }
+
+        .inventory-meta {
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          font-size: 12px;
+        }
+
+        .status-badge {
+          padding: 4px 10px;
+          border-radius: 6px;
+          font-weight: 700;
+          font-size: 11px;
+        }
+
+        .status-badge.low {
+          background: #fef3c7;
+          color: #92400e;
+        }
+
+        .status-badge.out {
+          background: #fee2e2;
+          color: #991b1b;
+        }
+
+        .status-badge.available {
+          background: #d1fae5;
+          color: #065f46;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0, 0, 0, 0.5);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 1000;
+          padding: 20px;
+          animation: fadeIn 0.2s;
+        }
+
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+
+        .modal-content {
+          background: white;
+          border-radius: 20px;
+          padding: 28px 24px;
+          width: 100%;
+          max-width: 360px;
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+          animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+          from {
+            transform: translateY(20px);
+            opacity: 0;
+          }
+          to {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        }
+
+        .modal-content h3 {
+          font-family: 'Archivo', sans-serif;
+          font-size: 20px;
+          font-weight: 800;
+          color: #0f172a;
+          margin-bottom: 8px;
+        }
+
+        .modal-item-name {
+          font-size: 14px;
+          color: #64748b;
+          font-weight: 500;
+          margin-bottom: 24px;
+        }
+
+        .modal-input-group {
+          margin-bottom: 24px;
+        }
+
+        .modal-input-group label {
+          display: block;
+          font-size: 13px;
+          font-weight: 700;
+          color: #0f172a;
+          margin-bottom: 8px;
+        }
+
+        .modal-input-group input {
+          width: 100%;
+          padding: 14px 16px;
+          border: 2px solid #e2e8f0;
+          border-radius: 10px;
+          font-size: 16px;
+          font-weight: 600;
+          color: #0f172a;
+          transition: border-color 0.2s;
+        }
+
+        .modal-input-group input:focus {
+          outline: none;
+          border-color: #7c3aed;
+        }
+
+        .modal-actions {
+          display: flex;
+          gap: 12px;
+        }
+
+        .modal-btn {
+          flex: 1;
+          padding: 14px;
+          border: none;
+          border-radius: 12px;
+          font-weight: 700;
+          font-size: 14px;
+          cursor: pointer;
+          transition: all 0.2s;
+        }
+
+        .modal-btn.cancel {
+          background: #f8fafc;
+          border: 2px solid #e2e8f0;
+          color: #475569;
+        }
+
+        .modal-btn.cancel:hover {
+          background: #f1f5f9;
+          border-color: #cbd5e1;
+        }
+
+        .modal-btn.submit {
+          background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+          color: white;
+          box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+        }
+
+        .modal-btn.submit:hover:not(:disabled) {
+          transform: translateY(-1px);
+          box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+        }
+
+        .modal-btn.submit:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+
+        /* BOTTOM NAVIGATION */
+        .bottom-nav {
+          position: fixed;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 100%;
+          max-width: 428px;
+          background: white;
+          border-top: 1px solid #e2e8f0;
+          display: flex;
+          padding: 8px 8px 12px;
+          box-shadow: 0 -4px 24px rgba(0,0,0,0.08);
+          z-index: 100;
+        }
+
+        .nav-item {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          padding: 8px 4px;
+          background: none;
+          border: none;
+          cursor: pointer;
+          color: #94a3b8;
+          transition: color 0.2s;
+          border-radius: 10px;
+        }
+
+        .nav-item:hover {
+          color: #64748b;
+          background: #f8fafc;
+        }
+
+        .nav-item.active {
+          color: #7c3aed;
+          background: #faf5ff;
+        }
+
+        .nav-item span {
+          font-size: 11px;
+          font-weight: 700;
+        }
+
+        .hidden {
+          display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="nailsync-app"></div>
+
+    <script>
+        // App State
+        let state = {
+            activeScreen: 'dashboard',
+            showRequestModal: false,
+            selectedItem: null,
+            requestQuantity: ''
+        };
+
+        // Data
+        const waitingClients = [
+            { id: 1, name: 'Emma Richardson', waiting: '12 min', type: 'Walk-in', avatar: 'ER' },
+            { id: 2, name: 'Sofia Martinez', waiting: '8 min', type: 'Appointment', avatar: 'SM' },
+            { id: 3, name: 'Olivia Chen', waiting: '5 min', type: 'Walk-in', avatar: 'OC' },
+            { id: 4, name: 'Ava Thompson', waiting: '3 min', type: 'Appointment', avatar: 'AT' },
+            { id: 5, name: 'Isabella Davis', waiting: '2 min', type: 'Walk-in', avatar: 'ID' }
+        ];
+
+        const recentServices = [
+            { client: 'Maria Garcia', service: 'Shellac Manicure', time: '45 min', amount: '$55' },
+            { client: 'Lily Anderson', service: 'Acrylic Full Set', time: '90 min', amount: '$85' },
+            { client: 'Zoe Williams', service: 'Gel Pedicure', time: '60 min', amount: '$65' }
+        ];
+
+        const inventoryItems = [
+            { id: 1, name: 'OPI Gel Polish - Ruby Red', status: 'low' },
+            { id: 2, name: 'Acrylic Powder - Clear', status: 'out' },
+            { id: 3, name: 'Cuticle Oil - Premium', status: 'available' },
+            { id: 4, name: 'Base Coat - Professional', status: 'low' },
+            { id: 5, name: 'Nail Files - 180 Grit', status: 'available' }
+        ];
+
+        // Render Functions
+        function render() {
+            const app = document.getElementById('app');
+            app.innerHTML = getScreenHTML();
+            attachEventListeners();
+        }
+
+        function getScreenHTML() {
+            switch(state.activeScreen) {
+                case 'dashboard':
+                    return getDashboardHTML();
+                case 'queue':
+                    return getQueueHTML();
+                case 'inventory':
+                    return getInventoryHTML();
+                default:
+                    return getDashboardHTML();
+            }
+        }
+
+        function getDashboardHTML() {
+            return `
+                <div class="screen">
+                    ${getHeaderHTML('Good Morning, Alexandra', 'Monday, December 15, 2025')}
+                    <div class="content">
+                        <div class="shift-badge">
+                            <div class="status-dot active"></div>
+                            <span>On Shift</span>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon clients">👥</div>
+                                <div class="stat-info">
+                                    <div class="stat-value">8</div>
+                                    <div class="stat-label">Clients Today</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon time">⏱️</div>
+                                <div class="stat-info">
+                                    <div class="stat-value">6.5h</div>
+                                    <div class="stat-label">Time Logged</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon earnings">💰</div>
+                                <div class="stat-info">
+                                    <div class="stat-value">$520</div>
+                                    <div class="stat-label">Earnings</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon capacity">📊</div>
+                                <div class="stat-info">
+                                    <div class="stat-value">4</div>
+                                    <div class="stat-label">Slots Left</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card activity-card">
+                            <div class="card-header">
+                                <h3>Recent Services</h3>
+                            </div>
+                            <div class="activity-list">
+                                ${recentServices.map(service => `
+                                    <div class="activity-item">
+                                        <div class="activity-avatar">${service.client.split(' ').map(n => n[0]).join('')}</div>
+                                        <div class="activity-details">
+                                            <div class="activity-name">${service.client}</div>
+                                            <div class="activity-meta">${service.service} · ${service.time}</div>
+                                        </div>
+                                        <div class="activity-amount">${service.amount}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="card capacity-card">
+                            <h3>Quality Capacity</h3>
+                            <div class="capacity-ring">
+                                <svg viewBox="0 0 120 120" class="progress-ring">
+                                    <defs>
+                                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#7c3aed" />
+                                            <stop offset="100%" stop-color="#a855f7" />
+                                        </linearGradient>
+                                    </defs>
+                                    <circle cx="60" cy="60" r="50" class="progress-bg" />
+                                    <circle cx="60" cy="60" r="50" class="progress-bar" />
+                                </svg>
+                                <div class="capacity-text">
+                                    <div class="capacity-value">70%</div>
+                                    <div class="capacity-label">Used</div>
+                                </div>
+                            </div>
+                            <p class="capacity-note">Maintaining premium service quality</p>
+                        </div>
+                    </div>
+                    ${getBottomNavHTML()}
+                </div>
+            `;
+        }
+
+        function getQueueHTML() {
+            return `
+                <div class="screen">
+                    ${getHeaderHTML('Waiting Clients', '')}
+                    <div class="content">
+                        <div class="queue-counter">
+                            <span class="counter-badge">${waitingClients.length}</span>
+                            <span class="counter-text">clients waiting</span>
+                        </div>
+
+                        <div class="client-list">
+                            ${waitingClients.map(client => `
+                                <div class="client-card">
+                                    <div class="client-avatar">${client.avatar}</div>
+                                    <div class="client-info">
+                                        <div class="client-name">${client.name}</div>
+                                        <div class="client-meta">
+                                            <span class="waiting-time">⏱ ${client.waiting}</span>
+                                            <span class="appointment-type ${client.type.toLowerCase().replace('-', '')}">${client.type}</span>
+                                        </div>
+                                    </div>
+                                    <button class="call-btn">Call Client</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ${getBottomNavHTML()}
+                </div>
+            `;
+        }
+
+        function getInventoryHTML() {
+            return `
+                <div class="screen">
+                    ${getHeaderHTML('Inventory', 'Studio supplies & materials')}
+                    <div class="content">
+                        ${inventoryItems.map(item => `
+                            <div class="card inventory-card">
+                                <div class="inventory-info">
+                                    <div class="inventory-name">${item.name}</div>
+                                    <div class="inventory-meta">
+                                        <span class="status-badge ${item.status}">
+                                            ${item.status === 'low' ? '⚠️ Low Stock' : ''}
+                                            ${item.status === 'out' ? '🚫 Out of Stock' : ''}
+                                            ${item.status === 'available' ? '✓ Available' : ''}
+                                        </span>
+                                    </div>
+                                </div>
+                                <button class="request-btn" data-item-id="${item.id}">Request</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    ${getBottomNavHTML()}
+                    ${state.showRequestModal ? getModalHTML() : ''}
+                </div>
+            `;
+        }
+
+        function getModalHTML() {
+            return `
+                <div class="modal-overlay" onclick="closeModal(event)">
+                    <div class="modal-content" onclick="event.stopPropagation()">
+                        <h3>Request Inventory</h3>
+                        <p class="modal-item-name">${state.selectedItem?.name || ''}</p>
+                        <div class="modal-input-group">
+                            <label>Quantity Needed</label>
+                            <input 
+                                type="number" 
+                                id="quantity-input"
+                                placeholder="Enter quantity"
+                                value="${state.requestQuantity}"
+                                min="1"
+                            />
+                        </div>
+                        <div class="modal-actions">
+                            <button class="modal-btn cancel" onclick="closeModal()">Cancel</button>
+                            <button class="modal-btn submit" onclick="submitRequest()" ${!state.requestQuantity || state.requestQuantity <= 0 ? 'disabled' : ''}>
+                                Submit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getHeaderHTML(title, subtitle) {
+            return `
+                <div class="gradient-header">
+                    <div class="header-content">
+                        <div class="header-top">
+                            <div class="logo-section">
+                                <div class="app-logo">💅</div>
+                                <span class="app-name">NAILSYNC</span>
+                            </div>
+                            <div class="header-icons">
+                                <button class="icon-btn">🔔</button>
+                                <button class="icon-btn">👤</button>
+                            </div>
+                        </div>
+                        <div class="header-title">
+                            <h1>${title}</h1>
+                            ${subtitle ? `<p class="subtitle">${subtitle}</p>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getBottomNavHTML() {
+            return `
+                <div class="bottom-nav">
+                    <button class="nav-item ${state.activeScreen === 'dashboard' ? 'active' : ''}" data-screen="dashboard">
+                        <span style="font-size: 22px;">✓</span>
+                        <span>Dashboard</span>
+                    </button>
+                    <button class="nav-item ${state.activeScreen === 'queue' ? 'active' : ''}" data-screen="queue">
+                        <span style="font-size: 22px;">👥</span>
+                        <span>Queue</span>
+                    </button>
+                    <button class="nav-item ${state.activeScreen === 'service' ? 'active' : ''}" data-screen="service">
+                        <span style="font-size: 22px;">⏱</span>
+                        <span>Service</span>
+                    </button>
+                    <button class="nav-item ${state.activeScreen === 'inventory' ? 'active' : ''}" data-screen="inventory">
+                        <span style="font-size: 22px;">📦</span>
+                        <span>Inventory</span>
+                    </button>
+                    <button class="nav-item ${state.activeScreen === 'profile' ? 'active' : ''}" data-screen="profile">
+                        <span style="font-size: 22px;">👤</span>
+                        <span>Profile</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        // Event Handlers
+        function attachEventListeners() {
+            // Navigation
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const screen = e.currentTarget.dataset.screen;
+                    if (screen) {
+                        state.activeScreen = screen;
+                        render();
+                    }
+                });
+            });
+
+            // Request buttons
+            document.querySelectorAll('.request-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const itemId = parseInt(e.currentTarget.dataset.itemId);
+                    state.selectedItem = inventoryItems.find(item => item.id === itemId);
+                    state.showRequestModal = true;
+                    state.requestQuantity = '';
+                    render();
+                });
+            });
+
+            // Quantity input
+            const quantityInput = document.getElementById('quantity-input');
+            if (quantityInput) {
+                quantityInput.addEventListener('input', (e) => {
+                    state.requestQuantity = e.target.value;
+                    render();
+                });
+            }
+        }
+
+        function closeModal(event) {
+            if (!event || event.target.classList.contains('modal-overlay')) {
+                state.showRequestModal = false;
+                state.selectedItem = null;
+                state.requestQuantity = '';
+                render();
+            }
+        }
+
+        function submitRequest() {
+            alert(`Request submitted: ${state.requestQuantity} units of ${state.selectedItem.name}`);
+            closeModal();
+        }
+
+        // Initialize app
+        render();
+    </script>
+</body>
+</html>
